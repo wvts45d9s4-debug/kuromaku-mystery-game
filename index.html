@@ -1,0 +1,785 @@
+<!doctype html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#10131d">
+
+<title>黒幕は誰だ。—消えた両親の真実—</title>
+
+<style>
+
+:root{--bg:#10131d;--panel:#1b2030;--panel2:#252c3e;--ink:#f2f1ed;--muted:#a9afbf;--gold:#d8b875;--line:#394155;--green:#83b69b}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:radial-gradient(ellipse at top,#283044 0,#10131d 65%);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+
+button{font:inherit;cursor:pointer;color:inherit}
+
+.app{max-width:790px;margin:auto;min-height:100vh;padding:0 14px 100px}
+
+header{padding:20px 4px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.brand{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+
+h1{font-size:clamp(23px,5vw,32px);margin:6px 0 2px}
+
+.sub{font-size:12px;color:var(--muted)}
+
+.pill{border:1px solid #695a3e;color:var(--gold);border-radius:99px;padding:6px 10px;font-size:11px}
+
+nav{display:flex;gap:6px;overflow:auto;padding:12px 0;position:sticky;top:0;background:#10131df2;z-index:5}
+
+nav button{flex:1;min-width:68px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 5px;font-size:11px;color:var(--muted)}
+
+nav button.active{background:#3a3440;color:var(--gold);border-color:#806b48}
+
+main{padding-top:5px}
+
+.screen{display:none}
+
+.screen.active{display:block}
+
+.hero{border:1px solid var(--line);border-radius:18px;padding:21px;background:linear-gradient(135deg,#2a3041,#171b29);margin:8px 0 15px}
+
+.kicker,.meta{color:var(--gold);font-size:11px;letter-spacing:.15em}
+
+.hero h2{font-size:23px;margin:8px 0}
+
+.hero p{color:#d3d5dc;line-height:1.9;font-size:13px}
+
+.section-title{font-size:17px;margin:20px 0 10px}
+
+.muted{color:var(--muted)}
+
+.small{font-size:12px;line-height:1.7}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}
+
+.card h3{margin:0 0 5px;font-size:16px}
+
+.card p{margin:7px 0;color:#d4d7df;font-size:13px;line-height:1.8}
+
+.row{display:flex;gap:12px;align-items:center}
+
+.portrait{width:94px;height:132px;flex:0 0 94px;border-radius:13px;overflow:hidden;background:linear-gradient(160deg,var(--p1),var(--p2));border:1px solid #ffffff22}
+
+.portrait svg{width:100%;height:100%}
+
+.portrait.large{width:125px;height:174px;flex-basis:125px}
+
+.tag{display:inline-block;border:1px solid var(--line);padding:4px 7px;border-radius:7px;color:var(--muted);font-size:10px;margin:4px 4px 0 0}
+
+.btn{border:1px solid #786746;background:linear-gradient(135deg,#806b48,#574a38);padding:12px 15px;border-radius:11px;color:#fff;font-weight:650;width:100%;margin-top:9px}
+
+.btn.secondary{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+
+.choice{display:block;text-align:left;width:100%;padding:13px;margin:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;line-height:1.6}
+
+.choice strong{color:var(--gold)}
+
+.dialogue{background:#202638;border:1px solid var(--line);padding:17px;border-radius:16px;margin:12px 0;line-height:1.9;font-size:14px;min-height:115px}
+
+.speaker{color:var(--gold);font-size:12px;letter-spacing:.1em;margin-bottom:7px}
+
+.clue{border-left:3px solid var(--gold);padding:10px 12px;background:#252a38;border-radius:0 10px 10px 0;margin:9px 0}
+
+.clue b{font-size:13px}
+
+.clue p{font-size:12px;color:#c4c9d4;margin:4px 0 0;line-height:1.7}
+
+.progress{height:7px;background:#333a4b;border-radius:99px;overflow:hidden;margin:10px 0}
+
+.progress span{display:block;height:100%;background:var(--gold)}
+
+.meter{height:6px;background:#363d4e;border-radius:99px;overflow:hidden;margin:5px 0 9px}
+
+.meter span{display:block;height:100%;background:var(--green)}
+
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+
+.place{border:1px solid var(--line);border-radius:13px;padding:14px;background:linear-gradient(145deg,#252d40,#1a2030);min-height:108px;text-align:left}
+
+.place .emoji{font-size:24px;display:block;margin-bottom:8px}
+
+.place b{display:block;font-size:13px}
+
+.place small{color:var(--muted);font-size:10px}
+
+.place.done{border-color:#657e70;background:#1d2b2a}
+
+.toast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);background:#eee7d8;color:#191b21;padding:10px 15px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+
+.toast.show{opacity:1}
+
+.hidden{display:none!important}
+
+.ending{text-align:center;padding:24px 10px}
+
+.ending .stamp{font-size:11px;letter-spacing:.2em;color:var(--gold);border:1px solid var(--gold);display:inline-block;padding:7px 13px;border-radius:99px}
+
+.statusline{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);gap:8px}
+
+.savebar{display:flex;gap:8px}
+
+.savebar button{flex:1}
+
+footer{position:fixed;bottom:0;left:0;right:0;background:#10131df2;border-top:1px solid var(--line);padding:10px 14px;z-index:8}
+
+.footer-inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);gap:8px}
+
+@media(min-width:620px){.app{padding-left:22px;padding-right:22px}.map{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:17px}}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+<div>
+
+<div class="brand">MYSTERY / VISUAL NOVEL</div>
+
+<h1>黒幕は誰だ。</h1>
+
+<div class="sub">— 消えた両親の真実 —</div>
+
+</div>
+
+<span class="pill">CASE 001</span>
+
+</header>
+
+<nav id="nav">
+
+<button class="active" data-screen="story">物語</button>
+
+<button data-screen="people">容疑者</button>
+
+<button data-screen="map">探索</button>
+
+<button data-screen="clues">証拠品</button>
+
+<button data-screen="accuse">推理</button>
+
+</nav>
+
+<main>
+
+<section id="story" class="screen active">
+
+<div class="hero">
+
+<div class="kicker">PROLOGUE / 雨の夜</div>
+
+<h2>両親は、帰ってこなかった。</h2>
+
+<p>両親が何者かに殺害された。警察の捜査は進まず、事件は未解決のまま。遺品を整理していたあなたは、5人の名前が記された古い手紙を見つける。</p>
+
+<p><strong>「私たちを恨んでいる人間は、きっとこの中にいる」</strong></p>
+
+</div>
+
+<div class="card">
+
+<div class="meta">YOUR MISSION</div>
+
+<h3>5人の過去を調べ、真実にたどり着け。</h3>
+
+<p>容疑者と会話し、街を探索して証拠を集めよう。選択によって信頼関係が変わり、見える情報も変化する。</p>
+
+<div class="progress"><span id="progressBar" style="width:0"></span></div>
+
+<div class="small muted" id="progressText">人物 0/5 ・ 証拠 0/8 ・ 場所 0/5</div>
+
+</div>
+
+<div class="card">
+
+<div class="meta">CASE FILE 001</div>
+
+<h3>事件概要</h3>
+
+<p>被害者：主人公の父・母<br>状況：自宅で死亡しているところを発見された<br>捜査状況：未解決<br>重要資料：遺品から見つかった5人の名前</p>
+
+</div>
+
+<div class="savebar">
+
+<button class="btn secondary" onclick="saveGame()">セーブ</button>
+
+<button class="btn secondary" onclick="loadGame()">ロード</button>
+
+</div>
+
+<button class="btn" onclick="go('people')">調査を始める →</button>
+
+</section>
+
+<section id="people" class="screen">
+
+<h2 class="section-title">容疑者リスト</h2>
+
+<p class="small muted">会話の選択肢で信頼度が変化する。信頼度が高いと追加情報を話す人物もいる。</p>
+
+<div id="peopleList"></div>
+
+</section>
+
+<section id="interview" class="screen">
+
+<button class="btn secondary" onclick="go('people')">← 容疑者一覧へ</button>
+
+<div id="interviewContent"></div>
+
+</section>
+
+<section id="map" class="screen">
+
+<h2 class="section-title">調査マップ</h2>
+
+<p class="small muted">気になる場所を選んで調べよう。探索で見つけた証拠は証拠品ファイルに登録される。</p>
+
+<div class="map" id="mapGrid"></div>
+
+<div id="placeDetail"></div>
+
+</section>
+
+<section id="clues" class="screen">
+
+<h2 class="section-title">証拠品ファイル</h2>
+
+<p class="small muted">人物の証言と現場の証拠を照らし合わせよう。</p>
+
+<div id="clueList"></div>
+
+</section>
+
+<section id="accuse" class="screen">
+
+<div class="hero">
+
+<div class="kicker">FINAL DEDUCTION</div>
+
+<h2>犯人を指名する</h2>
+
+<p>集めた情報と証言の矛盾を整理し、両親を殺害した人物を選ぼう。告発は取り消せない。</p>
+
+</div>
+
+<div id="accuseStatus" class="card"></div>
+
+<div id="accuseChoices"></div>
+
+<div id="ending" class="hidden"></div>
+
+</section>
+
+</main>
+
+</div>
+
+<footer><div class="footer-inner"><span>未解決事件 / 001</span><span id="footerCount">証拠 0 / 8</span><span id="saveState">未セーブ</span></div></footer>
+
+<div class="toast" id="toast"></div>
+<script>
+
+const people=[
+
+{id:'ren',name:'神崎 蓮',age:32,gender:'男性',job:'弁護士',type:'冷静・知的・秘密主義',colors:['#535269','#161b2a'],hair:'#15131b',skin:'#e0bda7',coat:'#202334',past:'5年前、父親の会社が倒産。あなたの父親に資金援助を断られ、内部資料によって不正経営が明るみに出た。',intro:'「突然のことで、言葉もありません。私にできることがあれば協力します」',lines:['ご両親とは、確かに過去に揉めました。ですが、何年も前の話です。','お父様は、ある資料をずっと保管していました。何の資料かは……私にも分かりません。','事件の数日前？ ええ、お会いしました。昔の件について話しただけですよ。'],choices:[{t:'面会の目的を詳しく尋ねる',reply:'個人的な話です。あなたに話すことではありません。',trust:1,flag:'ren_meeting'},{t:'過去の恨みについて問い詰める',reply:'恨みだけで人を疑うのは危険ですよ。',trust:-1,flag:'ren_hostile'}],secret:'実は父親と事件直前に会い、古い取引記録の返却を求めていた。',clue:'神崎と父の面会記録',detail:'事件の数日前、神崎蓮が父親と会っていた記録。神崎は「昔の件」と説明したが、面会の目的は不明。',icon:'♟'},
+
+{id:'mizuki',name:'白石 美月',age:29,gender:'女性',job:'看護師',type:'優しい・繊細・感情的',colors:['#6d6574','#252735'],hair:'#26202a',skin:'#f0cdbb',coat:'#e8e5e0',past:'7年前、母親が入院していた病院で医療事故が発生。美月はあなたの母親に助けを求めたが、母親は訴えを取り合わなかった。その後、美月の母親は亡くなった。',intro:'「お母様のことは……今でも許せない気持ちがあります」',lines:['母は、助けてほしいと何度も訴えました。でも、あなたのお母様は聞いてくれなかった。','私は事件の夜、夜勤でした。勤務記録を確認すれば分かるはずです。','お母様は亡くなる前、誰かをひどく怖がっていました。'],choices:[{t:'つらかった気持ちを受け止める',reply:'……ありがとう。少しだけ、話してもいいと思えました。',trust:2,flag:'mizuki_trust'},{t:'アリバイを確認する',reply:'勤務記録を見れば、私が病院にいたと分かります。',trust:0,flag:'mizuki_alibi'}],secret:'母親が恐れていた相手は、病院関係者ではなかったらしい。',clue:'病院の勤務記録',detail:'事件当夜、白石美月が病院で勤務していた記録。母親が亡くなる前、何者かを恐れていたという証言も得た。',icon:'✚'},
+
+{id:'yamato',name:'黒瀬 大和',age:35,gender:'男性',job:'探偵',type:'無愛想・疑い深い・行動派',colors:['#65605b','#20232b'],hair:'#17191e',skin:'#d3aa91',coat:'#25282d',past:'10年前、父親から依頼された調査で黒瀬の兄の犯罪関与が発覚。兄は逮捕され、黒瀬はあなたの父親を逆恨みしていた。',intro:'「俺を疑うのは勝手だ。だが、調べるなら事実だけを見ろ」',lines:['兄が逮捕されたのは事実だ。だが、証拠があった。それだけだ。','事件を知ったのは匿名の情報提供があったからだ。警察発表より前だった。','あんたの父親は、誰かをかばっていた。俺はその相手を探していた。'],choices:[{t:'匿名の情報提供者について聞く',reply:'差出人は分からない。ただ、古い取引のことを知っていた。',trust:1,flag:'yamato_source'},{t:'兄の事件を蒸し返す',reply:'その話は終わった。俺から聞けることはない。',trust:-1,flag:'yamato_angry'}],secret:'匿名の情報提供者は、事件の真相を知る人物に近い。',clue:'黒瀬に届いた匿名メッセージ',detail:'黒瀬が事件を警察発表前に知っていた理由は匿名の情報提供。送り主は不明。父親が誰かをかばっていたという。',icon:'◈'},
+
+{id:'rena',name:'橘 玲奈',age:31,gender:'女性',job:'会社経営者',type:'プライドが高い・野心家・計算高い',colors:['#78645d','#27232b'],hair:'#8c654e',skin:'#edc4aa',coat:'#26232a',past:'6年前、あなたの母親との共同事業が直前で中止。玲奈は大きな損失を抱え、母親が事業計画を別会社に渡したのではないかと疑っていた。',intro:'「私は過去を水に流したつもりよ。そちらは違うみたいだけど」',lines:['お母様に人生を狂わされたと思った時期もあった。でも、今は違う。','書類を探したのは認めるわ。私の事業に関する資料が残っていると思ったから。','見つけたのは事業資料じゃなかった。古い取引記録よ。複数の会社名があった。'],choices:[{t:'取引記録を見せてほしいと頼む',reply:'写しなら渡せるわ。私も真相を知りたいから。',trust:2,flag:'rena_record'},{t:'書類を盗んだのではないかと疑う',reply:'失礼ね。協力する気が失せたわ。',trust:-1,flag:'rena_hostile'}],secret:'取引記録には神崎の父親の会社名も記されていた。',clue:'古い取引記録の写し',detail:'母親が保管していた古い取引記録。複数の会社名が記され、神崎の父親の会社も含まれている。',icon:'♛'},
+
+{id:'yuma',name:'桐島 悠真',age:27,gender:'男性',job:'フリージャーナリスト',type:'社交的・正義感が強い・嘘が苦手',colors:['#647080','#202b39'],hair:'#24242c',skin:'#e8c0a8',coat:'#30394a',past:'3年前、父親が関わる企業の不正を記事にしようとしたが、情報公開を拒否され掲載できなかった。父親が情報提供者に圧力をかけたという疑惑もあった。',intro:'「ご両親のことは残念です。でも、真実を知りたいなら話せることがあります」',lines:['僕はお父様を疑っていました。でも、調べるうちに別の人物が浮かび上がった。','事件の前日、匿名で資料の一部が送られてきたんです。','過去の取引を隠すため、複数人が口裏を合わせた形跡がありました。'],choices:[{t:'資料を共有してほしいと頼む',reply:'もちろんです。真実を明らかにするためなら。',trust:2,flag:'yuma_share'},{t:'記事にするつもりか問い詰める',reply:'今は記事より、事件の真相が先です。',trust:0,flag:'yuma_calm'}],secret:'送られた資料の端に、神崎の父親の会社の印が残っていた。',clue:'匿名で届いた取引資料',detail:'事件前日に悠真へ届いた資料。過去の取引を隠すため、複数人が口裏を合わせた形跡がある。',icon:'✎'}
+
+];
+
+const places=[
+
+{id:'home',name:'両親の自宅',emoji:'🏚️',desc:'事件が起きた自宅。両親の遺品が残されている。',clue:'父の手帳の切れ端',detail:'手帳には「K氏と取引記録について話す」と記されていた。K氏が誰なのかは書かれていない。'},
+
+{id:'office',name:'父の旧会社',emoji:'🏢',desc:'父がかつて経営に関わっていた会社。',clue:'古い社内メモ',detail:'過去の取引に関する社内メモ。「記録を外部に渡すな」という指示が残っている。'},
+
+{id:'hospital',name:'市立病院',emoji:'🏥',desc:'美月の母親が入院していた病院。',clue:'病院の受付記録',detail:'事件の数日前、神崎蓮が病院を訪れていた記録がある。面会相手は記録されていない。'},
+
+{id:'archive',name:'資料保管室',emoji:'🗄️',desc:'古い契約書や取引資料が保管されている。',clue:'取引記録の原本',detail:'複数企業による不正な取引の記録。神崎の父親の会社と、父親の会社が関係している。'},
+
+{id:'cafe',name:'駅前の喫茶店',emoji:'☕',desc:'事件前、関係者が何度か目撃された場所。',clue:'店員の目撃証言',detail:'事件前夜、神崎蓮が一人で長時間席に座り、古い封筒を読んでいたという。'}
+
+];
+
+let state={visited:[],clues:[],places:[],trust:{ren:0,mizuki:0,yamato:0,rena:0,yuma:0},flags:[],ending:null};
+
+let activePerson=null,dialogueIndex=0,choiceDone=false;
+
+function portrait(p,large=false){
+
+return `<div class="portrait ${large?'large':''}" style="--p1:${p.colors[0]};--p2:${p.colors[1]}"><svg viewBox="0 0 100 140"><rect width="100" height="140" fill="${p.colors[0]}"/><circle cx="50" cy="52" r="25" fill="${p.skin}"/><path d="M24 54 Q17 10 51 12 Q84 11 77 58 L68 38 Q49 29 31 42Z" fill="${p.hair}"/><path d="M7 140 Q10 94 50 91 Q90 94 93 140" fill="${p.coat}"/><ellipse cx="40" cy="54" rx="2.5" ry="1.8" fill="#30272a"/><ellipse cx="60" cy="54" rx="2.5" ry="1.8" fill="#30272a"/><path d="M44 68 Q50 72 56 68" stroke="#8f5d5b" stroke-width="1.8" fill="none"/></svg></div>`;
+
+}
+
+function go(id){
+
+document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id||(id==='interview'&&b.dataset.screen==='people')));
+
+if(id==='people')renderPeople();
+
+if(id==='map')renderMap();
+
+if(id==='clues')renderClues();
+
+if(id==='accuse')renderAccuse();
+
+window.scrollTo(0,0);
+
+}
+
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.screen)));
+
+function toast(t){
+
+let x=document.getElementById('toast');
+
+x.textContent=t;
+
+x.classList.add('show');
+
+setTimeout(()=>x.classList.remove('show'),1800);
+
+}
+
+function update(){
+
+let n=state.clues.length;
+
+document.getElementById('footerCount').textContent=`証拠 ${n}/8`;
+
+document.getElementById('progressBar').style.width=((state.visited.length+state.clues.length+state.places.length)/18*100)+'%';
+
+document.getElementById('progressText').textContent=`人物 ${state.visited.length}/5 ・ 証拠 ${n}/8 ・ 場所 ${state.places.length}/5`;
+
+}
+
+function renderPeople(){
+
+document.getElementById('peopleList').innerHTML=people.map(p=>`
+
+<div class="card">
+
+<div class="row">${portrait(p)}
+
+<div style="flex:1">
+
+<h3>${p.name}</h3>
+
+<div class="meta">${p.gender}・${p.age}歳・${p.job}</div>
+
+<div class="small muted">${p.type}</div>
+
+<span class="tag">${state.visited.includes(p.id)?'会話済み':'未調査'}</span>
+
+</div></div>
+
+<p>${p.intro}</p>
+
+<div class="statusline"><span>信頼度</span><span>${state.trust[p.id]||0}</span></div>
+
+<div class="meter"><span style="width:${Math.max(0,Math.min(100,50+(state.trust[p.id]||0)*15))}%"></span></div>
+
+<button class="btn ${state.visited.includes(p.id)?'secondary':''}" onclick="interview('${p.id}')">話を聞く →</button>
+
+</div>`).join('');
+
+}
+
+function interview(id){
+
+activePerson=people.find(p=>p.id===id);
+
+dialogueIndex=0;
+
+choiceDone=false;
+
+if(!state.visited.includes(id))state.visited.push(id);
+
+document.getElementById('interviewContent').innerHTML=`
+
+<div class="card">
+
+<div class="row">${portrait(activePerson,true)}
+
+<div><h2 style="margin:0">${activePerson.name}</h2>
+
+<div class="meta">${activePerson.job} / ${activePerson.age}歳</div>
+
+<p class="small">${activePerson.past}</p></div></div>
+
+<div class="small muted">信頼度：${state.trust[id]}</div>
+
+<div class="meter"><span style="width:${Math.max(0,Math.min(100,50+state.trust[id]*15))}%"></span></div>
+
+</div>
+
+<div class="dialogue"><div class="speaker">${activePerson.name}</div><div id="line">${activePerson.lines[0]}</div></div>
+
+<button class="btn" id="nextLine" onclick="nextDialogue()">会話を続ける →</button>
+
+<div id="choiceArea" class="hidden"></div>
+
+<div id="interviewActions" class="hidden">
+
+<div class="card">
+
+<div class="meta">PERSONAL SECRET</div><h3>人物の秘密</h3><p>${activePerson.secret}</p>
+
+<div class="meta">NEW EVIDENCE</div><h3>${activePerson.clue}</h3><p>${activePerson.detail}</p>
+
+<button class="btn" onclick="collectPersonClue('${id}')">証言を記録する</button>
+
+</div>
+
+<button class="btn secondary" onclick="go('people')">容疑者一覧へ戻る</button>
+
+</div>`;
+
+go('interview');
+
+update();
+
+}
+
+function nextDialogue(){
+
+dialogueIndex++;
+
+if(dialogueIndex<activePerson.lines.length){
+
+document.getElementById('line').textContent=activePerson.lines[dialogueIndex];
+
+return;
+
+}
+
+document.getElementById('nextLine').classList.add('hidden');
+
+let a=document.getElementById('choiceArea');
+
+a.classList.remove('hidden');
+
+a.innerHTML='<h3 class="section-title">どう返答する？</h3>'+activePerson.choices.map((c,i)=>`<button class="choice" onclick="makeChoice(${i})">${c.t}</button>`).join('');
+
+}
+
+function makeChoice(i){
+
+if(choiceDone)return;
+
+choiceDone=true;
+
+let c=activePerson.choices[i];
+
+state.trust[activePerson.id]+=c.trust;
+
+if(!state.flags.includes(c.flag))state.flags.push(c.flag);
+
+document.getElementById('choiceArea').innerHTML=`<div class="dialogue"><div class="speaker">${activePerson.name}</div>${c.reply}<p class="small muted">信頼度 ${c.trust>0?'+':''}${c.trust}</p></div>`;
+
+document.getElementById('interviewActions').classList.remove('hidden');
+
+update();
+
+}
+
+function collectPersonClue(id){
+
+let p=people.find(x=>x.id===id);
+
+if(!state.clues.includes(p.clue)){
+
+state.clues.push(p.clue);
+
+toast('証拠品を記録した');
+
+}else toast('この証拠は記録済み');
+
+update();
+
+go('clues');
+
+}
+function renderMap(){
+
+document.getElementById('mapGrid').innerHTML=places.map((p,i)=>`
+
+<button class="place ${state.places.includes(p.id)?'done':''}" onclick="explore(${i})">
+
+<span class="emoji">${p.emoji}</span>
+
+<b>${p.name}</b>
+
+<small>${state.places.includes(p.id)?'✓ 調査済み':'タップして調査'}</small>
+
+</button>`).join('');
+
+}
+
+function explore(i){
+
+let p=places[i];
+
+if(!state.places.includes(p.id)){
+
+state.places.push(p.id);
+
+if(!state.clues.includes(p.clue))state.clues.push(p.clue);
+
+toast('新しい証拠を発見した！');
+
+}
+
+document.getElementById('placeDetail').innerHTML=`
+
+<div class="card">
+
+<div class="meta">INVESTIGATION REPORT</div>
+
+<h3>${p.emoji} ${p.name}</h3>
+
+<p>${p.desc}</p>
+
+<div class="clue"><b>発見した証拠：${p.clue}</b><p>${p.detail}</p></div>
+
+</div>`;
+
+renderMap();
+
+update();
+
+}
+
+function renderClues(){
+
+let descriptions={
+
+'父の手帳の切れ端':'父親の手帳に「K氏と取引記録について話す」と記されている。',
+
+'古い社内メモ':'過去の取引記録を外部に渡さないよう指示したメモ。',
+
+'病院の受付記録':'事件の数日前、神崎蓮が病院を訪れていた記録。',
+
+'取引記録の原本':'神崎の父親の会社と、父親の会社が関係する取引記録。',
+
+'店員の目撃証言':'事件前夜、神崎蓮が喫茶店で古い封筒を読んでいた。',
+
+'神崎と父の面会記録':'事件の数日前、神崎蓮が父親と会っていた記録。',
+
+'病院の勤務記録':'事件当夜、白石美月が病院で勤務していた記録。',
+
+'黒瀬に届いた匿名メッセージ':'黒瀬は匿名の情報提供によって事件を知った。',
+
+'古い取引記録の写し':'神崎の父親の会社名が含まれる古い取引記録。',
+
+'匿名で届いた取引資料':'過去の取引を隠すため、複数人が口裏を合わせた形跡がある。'
+
+};
+
+document.getElementById('clueList').innerHTML=state.clues.length?
+
+state.clues.map((c,i)=>`
+
+<div class="clue">
+
+<b>${String(i+1).padStart(2,'0')} / ${c}</b>
+
+<p>${descriptions[c]||'関係者から得た証言。'}</p>
+
+</div>`).join(''):
+
+'<div class="card">まだ証拠品はありません。容疑者への聞き込みや現場の探索を進めよう。</div>';
+
+}
+
+function renderAccuse(){
+
+document.getElementById('accuseStatus').innerHTML=`
+
+<h3>調査状況</h3>
+
+<p>聞き込み：${state.visited.length}/5人</p>
+
+<p>探索：${state.places.length}/5か所</p>
+
+<p>証拠：${state.clues.length}点</p>
+
+<p class="small muted">証拠が少ないまま告発すると、真相を見誤るかもしれない。</p>`;
+
+if(state.ending){
+
+showEnding(state.ending);
+
+return;
+
+}
+
+document.getElementById('ending').classList.add('hidden');
+
+document.getElementById('accuseChoices').innerHTML=
+
+'<h3 class="section-title">犯人だと思う人物は？</h3>'+
+
+people.map(p=>`<button class="choice" onclick="accuse('${p.id}')"><strong>${p.name}</strong><br><span class="small muted">${p.job}</span></button>`).join('');
+
+}
+
+function accuse(id){
+
+let enough=state.clues.length>=5;
+
+let keyClues=['取引記録の原本','古い取引記録の写し','父の手帳の切れ端'];
+
+let hasKey=keyClues.every(c=>state.clues.includes(c));
+
+let ending=id==='ren'?(enough&&hasKey?'TRUE':'NORMAL'):'BAD';
+
+state.ending=ending;
+
+showEnding(ending);
+
+}
+
+function showEnding(type){
+
+let box=document.getElementById('ending');
+
+box.classList.remove('hidden');
+
+document.getElementById('accuseChoices').innerHTML='';
+
+let content={
+
+TRUE:{
+
+stamp:'TRUE ENDING',
+
+title:'黒幕は、神崎 蓮。',
+
+body:'集めた証拠は、すべて一つの真実につながっていた。神崎蓮の父親の会社は、あなたの父親の会社と不正な取引を続けていた。その記録が明るみに出ることを恐れ、蓮は事件の真相を隠そうとしていた。<br><br>父親の手帳、取引記録、そして面会の記録。点と点がつながり、ついに真実が明らかになった。<br><br>長い時間をかけた調査は、ようやく終わりを迎えた。'
+
+},
+
+NORMAL:{
+
+stamp:'NORMAL ENDING',
+
+title:'真相の一部にたどり着いた。',
+
+body:'神崎蓮に疑いの目を向けた。しかし、決定的な証拠が足りなかった。事件の背景は見えてきたものの、すべてを明らかにすることはできなかった。<br><br>まだ調べていない場所や、聞いていない証言が残っているのかもしれない。'
+
+},
+
+BAD:{
+
+stamp:'BAD ENDING',
+
+title:'推理は外れていた。',
+
+body:'告発した人物は、事件の黒幕ではなかった。あなたの推理には見落としがあった。<br><br>証言をもう一度整理し、別の可能性を考える必要がある。'
+
+}
+
+}[type];
+
+box.innerHTML=`
+
+<div class="card ending">
+
+<div class="stamp">${content.stamp}</div>
+
+<h2>${content.title}</h2>
+
+<p>${content.body}</p>
+
+<button class="btn" onclick="restartGame()">最初からやり直す</button>
+
+</div>`;
+
+}
+
+function saveGame(){
+
+try{
+
+localStorage.setItem('kuromakuMysterySave',JSON.stringify(state));
+
+document.getElementById('saveState').textContent='セーブ済み';
+
+toast('セーブしました！');
+
+}catch(e){toast('保存できませんでした');}
+
+}
+
+function loadGame(){
+
+try{
+
+let saved=localStorage.getItem('kuromakuMysterySave');
+
+if(!saved){toast('セーブデータがありません');return;}
+
+state=JSON.parse(saved);
+
+update();
+
+document.getElementById('saveState').textContent='ロード済み';
+
+toast('ロードしました！');
+
+go('story');
+
+}catch(e){toast('ロードできませんでした');}
+
+}
+
+function restartGame(){
+
+if(!confirm('最初からやり直しますか？'))return;
+
+state={visited:[],clues:[],places:[],trust:{ren:0,mizuki:0,yamato:0,rena:0,yuma:0},flags:[],ending:null};
+
+update();
+
+go('story');
+
+toast('新しい調査を始めよう');
+
+}
+
+update();
+
+renderPeople();
+
+</script>
+
+</body>
+
+</html>
