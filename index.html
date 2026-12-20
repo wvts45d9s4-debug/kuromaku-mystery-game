@@ -1,0 +1,295 @@
+<!doctype html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#10131d">
+
+<title>黒幕は誰だ。—消えた両親の真実—</title>
+
+<style>
+
+:root{--bg:#10131d;--panel:#1b2030;--panel2:#252c3e;--ink:#f2f1ed;--muted:#a9afbf;--gold:#d8b875;--line:#394155;--green:#83b69b}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:radial-gradient(ellipse at top,#283044 0,#10131d 65%);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+
+button{font:inherit;cursor:pointer;color:inherit}
+
+.app{max-width:790px;margin:auto;min-height:100vh;padding:0 14px 100px}
+
+header{padding:20px 4px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.brand{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+
+h1{font-size:clamp(23px,5vw,32px);margin:6px 0 2px}
+
+.sub{font-size:12px;color:var(--muted)}
+
+.pill{border:1px solid #695a3e;color:var(--gold);border-radius:99px;padding:6px 10px;font-size:11px}
+
+nav{display:flex;gap:6px;overflow:auto;padding:12px 0;position:sticky;top:0;background:#10131df2;z-index:5}
+
+nav button{flex:1;min-width:68px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 5px;font-size:11px;color:var(--muted)}
+
+nav button.active{background:#3a3440;color:var(--gold);border-color:#806b48}
+
+main{padding-top:5px}
+
+.screen{display:none}
+
+.screen.active{display:block}
+
+.hero{border:1px solid var(--line);border-radius:18px;padding:21px;background:linear-gradient(135deg,#2a3041,#171b29);margin:8px 0 15px}
+
+.kicker,.meta{color:var(--gold);font-size:11px;letter-spacing:.15em}
+
+.hero h2{font-size:23px;margin:8px 0}
+
+.hero p{color:#d3d5dc;line-height:1.9;font-size:13px}
+
+.section-title{font-size:17px;margin:20px 0 10px}
+
+.muted{color:var(--muted)}
+
+.small{font-size:12px;line-height:1.7}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}
+
+.card h3{margin:0 0 5px;font-size:16px}
+
+.card p{margin:7px 0;color:#d4d7df;font-size:13px;line-height:1.8}
+
+.row{display:flex;gap:12px;align-items:center}
+
+.portrait{width:94px;height:132px;flex:0 0 94px;border-radius:13px;overflow:hidden;background:linear-gradient(160deg,var(--p1),var(--p2));border:1px solid #ffffff22}
+
+.portrait svg{width:100%;height:100%}
+
+.portrait.large{width:125px;height:174px;flex-basis:125px}
+
+.tag{display:inline-block;border:1px solid var(--line);padding:4px 7px;border-radius:7px;color:var(--muted);font-size:10px;margin:4px 4px 0 0}
+
+.btn{border:1px solid #786746;background:linear-gradient(135deg,#806b48,#574a38);padding:12px 15px;border-radius:11px;color:#fff;font-weight:650;width:100%;margin-top:9px}
+
+.btn.secondary{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+
+.choice{display:block;text-align:left;width:100%;padding:13px;margin:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;line-height:1.6}
+
+.choice strong{color:var(--gold)}
+
+.dialogue{background:#202638;border:1px solid var(--line);padding:17px;border-radius:16px;margin:12px 0;line-height:1.9;font-size:14px;min-height:115px}
+
+.speaker{color:var(--gold);font-size:12px;letter-spacing:.1em;margin-bottom:7px}
+
+.clue{border-left:3px solid var(--gold);padding:10px 12px;background:#252a38;border-radius:0 10px 10px 0;margin:9px 0}
+
+.clue b{font-size:13px}
+
+.clue p{font-size:12px;color:#c4c9d4;margin:4px 0 0;line-height:1.7}
+
+.progress{height:7px;background:#333a4b;border-radius:99px;overflow:hidden;margin:10px 0}
+
+.progress span{display:block;height:100%;background:var(--gold)}
+
+.meter{height:6px;background:#363d4e;border-radius:99px;overflow:hidden;margin:5px 0 9px}
+
+.meter span{display:block;height:100%;background:var(--green)}
+
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+
+.place{border:1px solid var(--line);border-radius:13px;padding:14px;background:linear-gradient(145deg,#252d40,#1a2030);min-height:108px;text-align:left}
+
+.place .emoji{font-size:24px;display:block;margin-bottom:8px}
+
+.place b{display:block;font-size:13px}
+
+.place small{color:var(--muted);font-size:10px}
+
+.place.done{border-color:#657e70;background:#1d2b2a}
+
+.toast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);background:#eee7d8;color:#191b21;padding:10px 15px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+
+.toast.show{opacity:1}
+
+.hidden{display:none!important}
+
+.ending{text-align:center;padding:24px 10px}
+
+.ending .stamp{font-size:11px;letter-spacing:.2em;color:var(--gold);border:1px solid var(--gold);display:inline-block;padding:7px 13px;border-radius:99px}
+
+.statusline{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);gap:8px}
+
+.savebar{display:flex;gap:8px}
+
+.savebar button{flex:1}
+
+footer{position:fixed;bottom:0;left:0;right:0;background:#10131df2;border-top:1px solid var(--line);padding:10px 14px;z-index:8}
+
+.footer-inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);gap:8px}
+
+@media(min-width:620px){.app{padding-left:22px;padding-right:22px}.map{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:17px}}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+<div>
+
+<div class="brand">MYSTERY / VISUAL NOVEL</div>
+
+<h1>黒幕は誰だ。</h1>
+
+<div class="sub">— 消えた両親の真実 —</div>
+
+</div>
+
+<span class="pill">CASE 001</span>
+
+</header>
+
+<nav id="nav">
+
+<button class="active" data-screen="story">物語</button>
+
+<button data-screen="people">容疑者</button>
+
+<button data-screen="map">探索</button>
+
+<button data-screen="clues">証拠品</button>
+
+<button data-screen="accuse">推理</button>
+
+</nav>
+
+<main>
+
+<section id="story" class="screen active">
+
+<div class="hero">
+
+<div class="kicker">PROLOGUE / 雨の夜</div>
+
+<h2>両親は、帰ってこなかった。</h2>
+
+<p>両親が何者かに殺害された。警察の捜査は進まず、事件は未解決のまま。遺品を整理していたあなたは、5人の名前が記された古い手紙を見つける。</p>
+
+<p><strong>「私たちを恨んでいる人間は、きっとこの中にいる」</strong></p>
+
+</div>
+
+<div class="card">
+
+<div class="meta">YOUR MISSION</div>
+
+<h3>5人の過去を調べ、真実にたどり着け。</h3>
+
+<p>容疑者と会話し、街を探索して証拠を集めよう。選択によって信頼関係が変わり、見える情報も変化する。</p>
+
+<div class="progress"><span id="progressBar" style="width:0"></span></div>
+
+<div class="small muted" id="progressText">人物 0/5 ・ 証拠 0/8 ・ 場所 0/5</div>
+
+</div>
+
+<div class="card">
+
+<div class="meta">CASE FILE 001</div>
+
+<h3>事件概要</h3>
+
+<p>被害者：主人公の父・母<br>状況：自宅で死亡しているところを発見された<br>捜査状況：未解決<br>重要資料：遺品から見つかった5人の名前</p>
+
+</div>
+
+<div class="savebar">
+
+<button class="btn secondary" onclick="saveGame()">セーブ</button>
+
+<button class="btn secondary" onclick="loadGame()">ロード</button>
+
+</div>
+
+<button class="btn" onclick="go('people')">調査を始める →</button>
+
+</section>
+
+<section id="people" class="screen">
+
+<h2 class="section-title">容疑者リスト</h2>
+
+<p class="small muted">会話の選択肢で信頼度が変化する。信頼度が高いと追加情報を話す人物もいる。</p>
+
+<div id="peopleList"></div>
+
+</section>
+
+<section id="interview" class="screen">
+
+<button class="btn secondary" onclick="go('people')">← 容疑者一覧へ</button>
+
+<div id="interviewContent"></div>
+
+</section>
+
+<section id="map" class="screen">
+
+<h2 class="section-title">調査マップ</h2>
+
+<p class="small muted">気になる場所を選んで調べよう。探索で見つけた証拠は証拠品ファイルに登録される。</p>
+
+<div class="map" id="mapGrid"></div>
+
+<div id="placeDetail"></div>
+
+</section>
+
+<section id="clues" class="screen">
+
+<h2 class="section-title">証拠品ファイル</h2>
+
+<p class="small muted">人物の証言と現場の証拠を照らし合わせよう。</p>
+
+<div id="clueList"></div>
+
+</section>
+
+<section id="accuse" class="screen">
+
+<div class="hero">
+
+<div class="kicker">FINAL DEDUCTION</div>
+
+<h2>犯人を指名する</h2>
+
+<p>集めた情報と証言の矛盾を整理し、両親を殺害した人物を選ぼう。告発は取り消せない。</p>
+
+</div>
+
+<div id="accuseStatus" class="card"></div>
+
+<div id="accuseChoices"></div>
+
+<div id="ending" class="hidden"></div>
+
+</section>
+
+</main>
+
+</div>
+
+<footer><div class="footer-inner"><span>未解決事件 / 001</span><span id="footerCount">証拠 0 / 8</span><span id="saveState">未セーブ</span></div></footer>
+
+<div class="toast" id="toast"></div>
